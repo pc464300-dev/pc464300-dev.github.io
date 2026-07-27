@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Entrenador de oído relativo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Entrenador de oído relativo</h1>
+
+    <section class="controls">
+      <div class="row">
+        <label>Forma de onda:
+          <select id="waveform">
+            <option value="sine">Seno</option>
+            <option value="triangle">Triángulo</option>
+            <option value="sawtooth">Sierra</option>
+            <option value="square">Cuadrada</option>
+          </select>
+        </label>
+
+        <label>Intervalo ascendente:
+          <input type="checkbox" id="ascending" checked />
+        </label>
+
+        <label>Delay entre notas (ms):
+          <input id="delay" type="number" min="0" value="600" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Modo de referencia:
+          <select id="refMode">
+            <option value="random">Raíz aleatoria</option>
+            <option value="fixed">Raíz fija</option>
+          </select>
+        </label>
+
+        <label id="rootLabel">Raíz:
+          <select id="rootNote">
+            <option>C</option><option>C#</option><option>D</option><option>D#</option>
+            <option>E</option><option>F</option><option>F#</option><option>G</option>
+            <option>G#</option><option>A</option><option>A#</option><option>B</option>
+          </select>
+        </label>
+
+        <label id="octaveLabel">Octava:
+          <select id="rootOctave">
+            <!-- 2..6 -->
+            <option>2</option><option>3</option><option>4</option><option selected>5</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="btnNew">Nuevo intervalo</button>
+        <button id="btnPlayBoth">Reproducir referencia → objetivo</button>
+        <button id="btnPlayRef">Reproducir referencia</button>
+        <button id="btnPlayTarget">Reproducir objetivo</button>
+        <button id="btnReveal">Revelar</button>
+      </div>
+    </section>
+
+    <section class="game">
+      <h2>Adivina el intervalo</h2>
+      <div id="intervalButtons" class="interval-grid"></div>
+
+      <div class="feedback" id="feedback"></div>
+      <div class="score" id="score">Aciertos: 0 | Intentos: 0</div>
+    </section>
+
+    <footer>
+      <small>Atajos: N = nuevo, R = reproducir ambos, 1-9/0/qw = elegir intervalos</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
